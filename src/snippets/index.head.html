@@ -31,6 +31,28 @@
     content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
+  .dream-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(24px,5vw,76px);padding:clamp(42px,8vw,95px) clamp(24px,6vw,92px);background:var(--ivory-2);border-bottom:1px solid var(--line);scroll-margin-top:85px}
+  .dream-home>div{max-width:680px;margin:auto}
+  .dream-home-label{font:600 14px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.15em;color:var(--gold-deep);margin-bottom:12px}
+  .dream-home h2{font:400 clamp(32px,5.5vw,62px)/1.07 var(--serif)}
+  .dream-home h2 em{color:var(--gold-deep)}
+  .dream-home h2+p{max-width:46ch;margin:16px 0;font-size:17px;line-height:1.55}
+  .dream-home-link{display:inline-block;margin-top:8px;padding:12px 22px;background:var(--ink);color:var(--ivory);border-radius:999px;font-size:15px}
+  .dream-home-link:hover,.dream-home-link:focus-visible{text-decoration:underline}
+  .dream-home-format{font-size:15px;margin-bottom:12px}
+  .dream-home-photo{margin:0}
+  .dream-home-photo img{width:100%;height:auto}
+  .dream-home-photo figcaption{font-size:13px;margin-top:8px;color:var(--ink-soft)}
+  @media(max-width:760px){.dream-home{grid-template-columns:1fr}}
+
+  .dream-invite{position:fixed;top:88px;right:clamp(12px,2vw,28px);z-index:49;width:min(330px,calc(100% - 24px));max-height:calc(100dvh - 100px);overflow:auto;border:1px solid var(--gold);background:var(--ivory);color:var(--ink);box-shadow:0 12px 36px rgba(14,27,44,.24)}
+  .dream-invite-copy{padding:18px 22px 22px}
+  .dream-invite .dream-home-label{margin-right:28px;font-size:12px}
+  .dream-invite h2{font:400 26px/1.08 var(--serif)}
+  .dream-invite h2 em{color:var(--gold-deep)}
+  .dream-invite h2+p{margin:10px 0;font-size:15px;line-height:1.45}
+  .dream-invite-close{position:absolute;top:8px;right:8px;width:44px;height:44px;color:var(--ink);background:transparent;border:0;font:28px/1 var(--sans);cursor:pointer}
+  .dream-invite-close:focus-visible{outline:2px solid var(--gold-deep);outline-offset:-4px}
   /* -------- nav -------- */
   .nav{
     position:fixed;top:0;left:0;right:0;z-index:50;
@@ -87,7 +109,7 @@
     display:inline-block;width:32px;height:1px;background:var(--gold);opacity:.7;
   }
   .hero-punch{
-    font-family:var(--serif);font-weight:300;font-size:clamp(46px,7.6vw,132px);line-height:.94;letter-spacing:-.025em;
+    font-family:var(--serif);font-weight:300;font-size:clamp(42px,6vw,102px);line-height:.94;letter-spacing:-.025em;
     margin-top:36px;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1;
     max-width:18ch;color:var(--ivory);
   }
@@ -143,7 +165,7 @@
     .hero h1 .hl-sep{width:24px}
     .hero-id{grid-row:2;margin-top:6px}
     .hero-id .role{font-size:clamp(18px,4.8vw,22px)}
-    .hero-punch{grid-row:4;font-size:clamp(48px,13vw,82px);max-width:none;margin-top:0}
+    .hero-punch{grid-row:4;font-size:clamp(40px,10.5vw,72px);max-width:none;margin-top:0}
     .hero-mid{grid-row:5;padding-bottom:24px;gap:18px;margin-top:18px}
     .hero-ctas{flex-wrap:wrap}
     .hero-cta{padding:15px 22px;font-size:11px}
@@ -744,9 +766,9 @@
   .appel .rule-short{width:48px;height:1px;background:var(--gold);opacity:.5;margin-bottom:clamp(48px,6vw,72px)}
   .appel .line{opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1400ms var(--ease), filter 1400ms var(--ease), transform 1400ms var(--ease);will-change:opacity,transform,filter}
   .appel .line.is-in{opacity:1;filter:blur(0);transform:translateY(0)}
-  .appel .l-1{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(48px,5.4vw,84px);line-height:1.04;letter-spacing:-.018em;color:var(--ivory);max-width:18ch;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;text-shadow:0 1px 0 rgba(0,0,0,.35), 0 0 28px rgba(14,27,44,.5)}
+  .appel .l-1{margin:0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(38px,5.4vw,72px);line-height:1.08;letter-spacing:-.018em;color:var(--ivory);max-width:18ch;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;text-shadow:0 1px 0 rgba(0,0,0,.35), 0 0 28px rgba(14,27,44,.5)}
   .appel .breath{height:clamp(60px,7vw,96px);width:1px;background:linear-gradient(180deg, var(--gold) 0%, rgba(200,145,75,0) 100%);margin:clamp(36px,5vw,68px) auto;opacity:.55}
-  .appel .l-3{font-family:var(--serif-it);font-style:italic;font-weight:400;font-size:clamp(20px,2.2vw,28px);line-height:1.4;letter-spacing:.005em;color:var(--moon);opacity:.78}
+  .appel .l-3{max-width:42ch;margin:clamp(20px,4vw,44px) auto 0;font-family:var(--serif-it);font-style:italic;font-weight:400;font-size:clamp(20px,2.2vw,28px);line-height:1.4;letter-spacing:.005em;color:var(--moon);opacity:.78}
   .appel .l-4{margin-top:clamp(16px,2vw,24px);font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(40px,5.4vw,80px);line-height:1.04;letter-spacing:-.018em;color:var(--ivory);max-width:18ch;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0}
   .appel .l-4 .choose{color:var(--gold);font-style:italic;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;transition:font-variation-settings 1800ms var(--ease) 800ms}
   .appel .l-4.is-in .choose{font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
@@ -805,12 +827,12 @@
       radial-gradient(120% 70% at 30% 0%, rgba(255,232,184,.55) 0%, rgba(255,232,184,0) 60%),
       linear-gradient(160deg, #D9A968 0%, #C8914B 48%, #A8763A 100%);
     color:var(--ink);text-align:left;
-    padding-right:calc(var(--pivot-half) + var(--pivot-clearance));
   }
   .zone--b{
     background:var(--ivory);color:var(--ink);text-align:left;
-    padding-left:calc(var(--pivot-half) + var(--pivot-clearance));
   }
+  .conscience .zone--a{padding-right:calc(var(--pivot-half) + var(--pivot-clearance));}
+  .conscience .zone--b{padding-left:calc(var(--pivot-half) + var(--pivot-clearance));}
   /* Photo layers */
   .conscience .photo{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
@@ -985,19 +1007,13 @@
   /* Diptych responsive */
   @media (max-width:880px){
     :root{--pivot-w:min(86vw, 560px);}
-    .conscience{grid-template-columns:1fr;grid-template-rows:auto auto;}
-    .conscience::before{
-      top:50%;bottom:auto;left:0;right:0;width:100%;height:1px;transform:none;
-      background:linear-gradient(90deg,
-        rgba(200,145,75,0) 0%, rgba(200,145,75,.5) 12%, rgba(200,145,75,.85) 50%,
-        rgba(200,145,75,.5) 88%, rgba(200,145,75,0) 100%);
-    }
-    .conscience .zone{min-height:auto;padding:clamp(80px,14vw,140px) clamp(24px,7vw,52px);}
-    .zone--a{padding-right:clamp(24px,7vw,52px);padding-bottom:clamp(180px,28vw,260px);}
-    .zone--b{padding-left:clamp(24px,7vw,52px);padding-top:clamp(180px,28vw,260px);}
+    .conscience{grid-template-columns:1fr;}
+    .conscience::before{display:none;}
+    .conscience .zone{min-height:auto;padding:clamp(64px,12vw,110px) clamp(24px,7vw,52px);}
     .conscience .stanza{max-width:none;}
     .stanza--b{text-align:left;margin-left:0;}
-    .conscience .pivot{width:var(--pivot-w);}
+    .conscience .pivot{position:relative;inset:auto;width:var(--pivot-w);justify-self:center;margin:24px 0;transform:none;}
+    .conscience .pivot.is-in{transform:none;}
     .pivot-text{font-size:clamp(20px,4.6vw,28px);}
     .conscience .line, .line--closer{font-size:clamp(20px,4.6vw,28px);}
     .numeral--I{font-size:clamp(140px,30vw,260px);right:18px;top:24px;}
@@ -1017,7 +1033,9 @@
       transition:none !important;transform:none !important;opacity:1 !important;
     }
     .photo--b{opacity:.92 !important;}
-    .conscience .pivot{transform:translate(-50%,-50%) !important;}
+    @media (min-width:881px){
+      .conscience .pivot{transform:translate(-50%,-50%) !important;}
+    }
     .pivot-frame{animation:none !important;}
     .conscience .orb{animation:none;}
   }
@@ -1055,7 +1073,7 @@
   "name": "La Puissance de l'Éveil",
   "image": "https://www.lapuissancedeleveil.com/assets/og-default.jpg",
   "url": "https://www.lapuissancedeleveil.com/",
-  "description": "Accompagnement holistique et lectures Human Design pour les femmes en renaissance, par Eva Naudet.",
+  "description": "Eva Naudet accompagne ceux qui s’épuisent à tout gérer et finissent par s’oublier.",
   "serviceType": "Coaching holistique",
   "areaServed": {
     "@type": "Country",
@@ -1072,9 +1090,9 @@
     {
       "@type": "Offer",
       "name": "RE'NAI'SENS — Le Passage",
-      "price": "1600",
+      "price": "1500",
       "priceCurrency": "EUR",
-      "description": "Accompagnement holistique de 10 séances sur 6 mois pour les femmes en renaissance.",
+      "description": "Accompagnement holistique de 10 séances sur 6 mois pour comprendre ses réactions et apprendre à faire autrement.",
       "availability": "https://schema.org/InStock",
       "seller": {
         "@id": "https://www.lapuissancedeleveil.com/#eva"
@@ -1085,7 +1103,7 @@
       "name": "RE'NAI'SENS — La Révélation",
       "price": "1900",
       "priceCurrency": "EUR",
-      "description": "Accompagnement de 10 séances intégrant la lecture Human Design.",
+      "description": "Accompagnement de 10 séances intégrant le thème astral et le Human Design.",
       "availability": "https://schema.org/InStock",
       "seller": {
         "@id": "https://www.lapuissancedeleveil.com/#eva"
@@ -1093,10 +1111,10 @@
     },
     {
       "@type": "Offer",
-      "name": "Human Design & Alignement Profond",
+      "name": "Thème astral & Human Design",
       "price": "500",
       "priceCurrency": "EUR",
-      "description": "Séance de lecture Human Design de 2h pour décoder ton design et t'aligner.",
+      "description": "Lecture personnalisée du thème astral et du Human Design, avec un débrief de 2 heures.",
       "availability": "https://schema.org/InStock",
       "seller": {
         "@id": "https://www.lapuissancedeleveil.com/#eva"

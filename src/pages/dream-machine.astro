@@ -1,0 +1,360 @@
+---
+import Base from '../layouts/Base.astro';
+
+const calendlyUrl = 'https://calendly.com/naudet-eva/l-evasion-interieure-dream-machine';
+const offers = [
+  { title: 'Séance individuelle', price: 60, note: 'Une première immersion à ton rythme.' },
+  { title: 'Forfait 3 séances', price: 165, note: 'Trois immersions pour explorer à ton rythme.' },
+  { title: 'Forfait 5 séances', price: 250, note: 'Cinq immersions pour varier les univers au fil des séances.' },
+];
+const universes = [
+  {"title": "Lâcher-prise & apaisement mental", "hook": "Et si tu t’autorisais à ne plus tout gérer ?", "intro": "Tu anticipes tout, tu réfléchis constamment et même lorsque tu ne fais rien, ton cerveau ne s’arrête jamais.", "points": ["La surcharge mentale et les ruminations.", "Le besoin permanent de contrôle.", "La difficulté à t’accorder du temps sans culpabiliser.", "La capacité à revenir dans l’instant présent."], "intent": "Prendre du recul et retrouver un espace de calme intérieur."},
+  {"title": "Exploration & libération émotionnelle", "hook": "Et si tu prenais enfin le temps d’écouter ce que tu ressens ?", "intro": "Certaines situations continuent de te toucher. Tu ressens de la colère, de la frustration, de la tristesse sans toujours comprendre pourquoi.", "points": ["L’accueil des émotions inconfortables.", "Les tensions émotionnelles du quotidien.", "La prise de recul face à une situation passée.", "L’écoute de tes ressentis et de tes besoins."], "intent": "Explorer tes émotions autrement, sans les juger ni chercher à les maîtriser."},
+  {"title": "Confiance & estime de soi", "hook": "Quelle valeur t’accordes-tu lorsque tu n’as plus rien à prouver ?", "intro": "Tu doutes de tes capacités, tu te compares, tu minimises tes réussites ou tu accordes davantage d’importance au regard des autres qu’au tien.", "points": ["Le regard que tu portes sur toi.", "La reconnaissance de ta propre valeur.", "La confiance en tes capacités.", "La place que tu t’autorises à prendre."], "intent": "Renouer avec une perception plus positive de toi-même."},
+  {"title": "Exploration de soi & intuition", "hook": "Qui es-tu lorsque tu ne réfléchis plus à qui tu devrais être ?", "intro": "Tu ressens le besoin de mieux te connaître, de comprendre ce qui t’anime ou de retrouver une direction dans ta vie.", "points": ["L’écoute de ton intuition et de tes ressentis.", "L’exploration de ton imaginaire.", "L’identification de tes aspirations profondes.", "La reconnexion à tes envies et à tes besoins."], "intent": "Porter un regard différent sur toi et ouvrir de nouvelles pistes de réflexion."},
+  {"title": "Breathwork & reconnexion au corps", "hook": "Sortir de ta tête pour revenir dans ton corps.", "intro": "Tu vis essentiellement dans le mental et tu as parfois du mal à identifier ce que ton corps exprime.", "points": ["La conscience de ta respiration.", "L’écoute de tes sensations corporelles.", "Le relâchement des tensions ressenties.", "L’ancrage et la présence à soi."], "intent": "Explorer le lien entre ton souffle, ton corps et tes émotions à travers une respiration guidée associée à la photostimulation."},
+  {"title": "Sommeil & récupération", "hook": "Être au repos ne signifie pas toujours savoir se reposer.", "intro": "Tu termines tes journées avec un mental encore en activité. Tu ressens le besoin de récupérer et de t’accorder un véritable moment de détente.", "points": ["Le relâchement des tensions accumulées.", "L’agitation mentale avant le coucher.", "La transition entre l’activité et le repos.", "La capacité à ralentir."], "intent": "Expérimenter un état de détente propice au repos."},
+  {"title": "Créativité & clarté mentale", "hook": "Et si la réponse se trouvait dans une autre manière de regarder les choses ?", "intro": "Tu tournes en rond face à une problématique, tu manques d’inspiration ou tu as du mal à prendre une décision.", "points": ["L’ouverture à de nouvelles perspectives.", "L’exploration de ton imagination.", "L’exploration de nouvelles idées.", "La clarification de tes intentions et de tes priorités."], "intent": "Sortir de tes raisonnements habituels pour envisager d’autres possibilités."},
+  {"title": "Vitalité & élan intérieur", "hook": "Retrouver l’envie, pas seulement la force de continuer.", "intro": "Tu as l’impression de fonctionner en pilote automatique. Tu fais les choses parce qu’il faut les faire, mais tu manques d’enthousiasme.", "points": ["La motivation et l’engagement personnel.", "La reconnexion à ce qui te stimule.", "La visualisation de tes projets.", "L’envie de te remettre en mouvement."], "intent": "T’offrir une expérience stimulante et te reconnecter à ce qui te donne envie d’avancer."},
+  {"title": "Voyage sensoriel & découverte", "hook": "Et si, pour une fois, tu vivais une expérience sans en attendre quelque chose ?", "intro": "Tu as simplement envie de découvrir une expérience hors du commun, sans problématique particulière à travailler.", "points": ["Des perceptions visuelles inhabituelles, les yeux fermés.", "Des univers de formes, de couleurs et de mouvements.", "Une immersion lumineuse et sonore.", "Des sensations différentes de celles de ton quotidien."], "intent": "Te laisser surprendre, explorer l’inconnu et vivre une expérience sensorielle singulière."},
+];
+---
+<Base
+  title="L’Évasion intérieure – Dream Machine | La Puissance de l’Éveil"
+  description="Une expérience immersive et personnalisée avec Eva Naudet. Séances Dream Machine uniquement en présentiel, à partir de 60 €."
+>
+  <site-header theme="dark" current="dream"></site-header>
+  <main class="dream">
+    <header class="dream-hero">
+      <div class="dream-intro">
+        <p class="dream-label">L’Évasion intérieure · Dream Machine</p>
+        <h1>Et si, pour une fois, tu n’avais <em>rien à gérer&nbsp;?</em></h1>
+        <p>Une <strong class="dream-highlight">expérience immersive de reconnexion à soi</strong>, les yeux fermés. Je personnalise l’immersion avec toi et je reste <strong class="dream-highlight">à tes côtés</strong> tout au long de la séance.</p>
+        <p class="dream-format">Uniquement en présentiel · Environ 1 heure</p>
+        <p><a href="#precautions">Lire les précautions avant de réserver</a></p>
+        <a class="dream-button" href="#precautions">Réserver mon évasion intérieure</a>
+      </div>
+      <figure class="dream-figure">
+        <img src="/assets/dream-machine-immersion.webp" alt="Une personne, les yeux fermés dans un fauteuil, face à la Dream Machine" width="1600" height="900" fetchpriority="high" />
+        <figcaption>Image du film Dream Machine Technology</figcaption>
+      </figure>
+    </header>
+
+    <section class="dream-section dream-experience" aria-labelledby="experience-title">
+      <div>
+        <h2 id="experience-title">Comment se passe <em>la séance&nbsp;?</em></h2>
+        <p>On commence par parler de ce que tu vis. Je choisis avec toi l’immersion qui te correspond. Après, on prend le temps de revenir sur ce que tu as ressenti et sur ce que ça t’a fait voir autrement.</p>
+      </div>
+      <ol class="dream-steps">
+        <li>On prend un temps pour échanger et définir ton intention.</li>
+        <li>Tu fermes les yeux pour vivre une expérience de stimulation lumineuse, associée à un univers sonore.</li>
+        <li>Je personnalise l’immersion et je reste à tes côtés.</li>
+        <li>On prend le temps de mettre des mots sur tes ressentis.</li>
+      </ol>
+    </section>
+
+    <section class="dream-section dream-device" id="decouvrir-la-machine" aria-labelledby="device-title">
+      <figure class="dream-device-visual">
+        <img src="/assets/dream-machine-technology.webp" alt="La Dream Machine et son diffuseur circulaire" width="1038" height="1100" loading="lazy" decoding="async" />
+        <figcaption>Photo · Dream Machine Technology</figcaption>
+      </figure>
+      <div>
+        <h2 id="device-title">Qu’est-ce qui se passe <em>quand tu fermes les yeux&nbsp;?</em></h2>
+        <p>La Dream Machine émet une <strong class="dream-highlight">lumière pulsée</strong>. Derrière tes paupières, tu peux percevoir des formes, des couleurs ou une impression de mouvement. L’expérience varie d’une personne à l’autre.</p>
+        <div class="dream-device-details">
+          <details>
+            <summary>D’où viennent les formes et les couleurs&nbsp;?</summary>
+            <p>Le programme fait varier le rythme de la lumière. Ce que tu perçois se forme derrière tes paupières fermées et peut changer au fil de l’immersion.</p>
+          </details>
+          <details>
+            <summary>À quoi sert le son&nbsp;?</summary>
+            <p>Selon le programme, l’immersion peut s’accompagner de musique ou d’une voix guidée. On choisit ensemble ce qui correspond à ton intention du moment.</p>
+          </details>
+          <details>
+            <summary>Est-ce qu’il faut savoir méditer&nbsp;?</summary>
+            <p>Tu peux venir même si tu n’as jamais médité. Avant la séance, je t’explique comment ça se passe et on prend le temps de choisir ton voyage intérieur.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="dream-light" id="lumiere-et-perceptions" aria-labelledby="light-title">
+      <canvas class="dream-light-sphere" width="640" height="640" aria-hidden="true"></canvas>
+      <div>
+        <h2 id="light-title">Quand la lumière <em>change ce que tu perçois.</em></h2>
+        <p>Les yeux fermés, tu peux voir des couleurs, des formes ou avoir une impression de mouvement. Ce que tu perçois peut changer au fil de l’immersion et d’une séance à l’autre.</p>
+      </div>
+    </section>
+
+    <section class="dream-section dream-universes" aria-labelledby="univers-title">
+      <div class="dream-universe-intro" id="voyage-interieur">
+        <div class="dream-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h2>À chaque besoin, <em>son voyage intérieur.</em></h2>
+        <p>Photostimulation, immersion sonore, méditation, hypnose guidée ou Breathwork&nbsp;: chaque expérience est sélectionnée en fonction de tes besoins, de <strong class="dream-highlight">ton intention</strong> et de ton état du moment.</p>
+        <p>Tu n’as pas besoin de savoir méditer ni de savoir lâcher prise pour venir vivre cette expérience. Nous choisissons ensemble <strong class="dream-highlight">le voyage qui te correspond</strong>.</p>
+        <p class="dream-format">Séance personnalisée · 60&nbsp;€</p>
+      </div>
+      <h2 id="univers-title">Les univers de <em>L’Évasion intérieure</em></h2>
+      <div class="dream-universe-grid">
+        {universes.map(({ title, hook, intro, points, intent }) => (
+          <details class="dream-universe">
+            <summary><span class="dream-universe-title">{title}</span><span class="dream-universe-hook">{hook}</span><span class="dream-universe-icon" aria-hidden="true"></span></summary>
+            <div class="dream-universe-content">
+              <p>{intro}</p>
+              <p><strong>Ce qu’on va explorer</strong></p>
+              <ul>{points.map((point) => <li>{point}</li>)}</ul>
+              <p><strong>L’intention.</strong> {intent}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="dream-choice">
+        <h3>Tu ne sais pas quel univers choisir&nbsp;?</h3>
+        <p>Tu n’as pas besoin d’arriver avec une intention précise. Avant chaque séance, nous prenons le temps d’échanger sur ce que tu vis, ce que tu ressens et ce dont tu as besoin aujourd’hui.</p>
+        <p>C’est <strong class="dream-highlight">ensemble</strong> que nous sélectionnons l’expérience qui te correspond. Parce que ce dont tu as besoin aujourd’hui n’est pas forcément ce dont tu auras besoin demain.</p>
+        <a class="dream-button" href="#precautions">Réserver mon évasion intérieure</a>
+      </div>
+    </section>
+
+    <section class="dream-section dream-booking" id="formules" aria-labelledby="booking-title">
+      <h2 id="booking-title">Choisis ta formule</h2>
+      <p>Tu peux venir pour une seule séance ou choisir un forfait. Les séances ont lieu uniquement en présentiel et durent environ une heure.</p>
+      <aside class="dream-safety" id="precautions" aria-labelledby="precautions-title">
+        <h3 id="precautions-title">Avant ton évasion intérieure</h3>
+        <p>Pour vivre cette expérience dans les meilleures conditions, il est indispensable de prendre connaissance des précautions d’emploi et des contre-indications liées à la Dream Machine.</p>
+        <a class="dream-precautions-link" href="https://dream-machine.tech/pages/risques-medicaux" target="_blank" rel="noopener noreferrer">Consulter les précautions d’emploi</a>
+        <form class="dream-precautions-form" action={calendlyUrl} method="get" autocomplete="off">
+          <label><input type="checkbox" required /> <span>Je confirme avoir lu et compris les précautions d’emploi de la Dream Machine et ne présenter aucune contre-indication connue. En cas de doute, je m’engage à solliciter un avis médical avant de réserver.</span></label>
+          <button type="submit" class="dream-button" disabled>Réserver mon évasion intérieure</button>
+        </form>
+        <p class="dream-format">1 heure · 60&nbsp;€ · Uniquement en présentiel</p>
+      </aside>
+      <div class="dream-offers">
+        {offers.map(({ title, price, note }) => (
+          <article class="dream-offer">
+            <h3>{title}</h3>
+            <p class="dream-price">{price}&nbsp;€</p>
+            <p>{note}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <div class="dream-signature">
+      <p>Tu passes ta vie à vouloir tout maîtriser.<br /><em>Et si, cette fois, tu t’autorisais simplement à vivre&nbsp;?</em></p>
+      <a class="dream-button" href="#precautions">Réserver mon évasion intérieure</a>
+    </div>
+  </main>
+  <site-footer></site-footer>
+  <script src="/assets/site-header.js" is:inline defer></script>
+  <script src="/assets/site-footer.js" is:inline defer></script>
+</Base>
+
+<style>
+  :global(body){margin:0;background:#f3ecdf;color:#0e1b2c;font-family:"Instrument Sans",system-ui,sans-serif}
+  .dream{
+    --ink:#0E1B2C;
+    --ivory:#F3ECDF;
+    --ivory-2:#EDE3D1;
+    --gold:#C8914B;
+    --gold-deep:#9C6A2E;
+    --moon:#E9D9B6;
+    --line:rgba(14,27,44,.14);
+    --serif:"Fraunces","Times New Roman",serif;
+  }
+  .dream *{box-sizing:border-box}
+  .dream-hero{position:relative;display:grid;align-items:end;min-height:min(850px,92svh);padding:clamp(115px,13vw,180px) clamp(24px,7vw,110px) 65px;color:var(--ivory);background:#29211c;isolation:isolate}
+  .dream-hero h1{max-width:13ch;font-size:clamp(52px,7.2vw,108px)}
+  .dream-hero h1 em,.dream-hero .dream-label{color:var(--moon)}
+  .dream-intro{max-width:700px}
+  .dream-section{max-width:1120px;margin:auto;padding:clamp(38px,7vw,72px) 24px}
+  .dream-label{color:var(--gold-deep);letter-spacing:.13em;text-transform:uppercase}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+  h1{font-size:clamp(42px,5.9vw,88px);line-height:1.04}
+  h2{font-size:clamp(32px,5vw,55px);line-height:1.12}
+  h3{font-size:clamp(23px,3vw,32px)}
+  h1 em,h2 em{color:var(--gold-deep)}
+  .dream p{max-width:61ch;font-size:clamp(18px,1.65vw,22px);line-height:1.58}
+  .dream .dream-label,.dream .dream-format,.dream-figure figcaption{font-size:16px}
+  .dream-format{font-weight:600}
+  .dream-figure{position:absolute;inset:0;z-index:-1;margin:0}
+  .dream-figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:67% center}
+  .dream-figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,19,15,.92) 0%,rgba(26,19,15,.78) 28%,rgba(26,19,15,.18) 68%,transparent),linear-gradient(0deg,#241a14aa,transparent 35%);pointer-events:none}
+  .dream-figure figcaption{position:absolute;z-index:1;right:24px;bottom:15px;color:var(--ivory);text-shadow:0 1px 5px #221600}
+  .dream-intro{animation:dream-enter .65s ease-out both}
+  @keyframes dream-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .dream-experience{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--line)}
+  .dream-steps{margin:0;padding-left:28px;line-height:1.6;font-size:19px}
+  .dream-steps li{padding:10px 0 10px 8px;border-bottom:1px solid var(--line)}
+  .dream-steps li::marker{font-weight:600;color:var(--gold-deep)}
+  .dream .dream-safety{margin:24px 0;padding:clamp(18px,4vw,32px);border-left:3px solid var(--gold);background:var(--ivory-2)}
+  #precautions{scroll-margin-top:96px}
+  .dream .dream-precautions-link{display:inline-block;padding:10px 18px;border:1px solid var(--gold-deep);border-radius:999px}
+  .dream-precautions-form{display:grid;gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .dream-precautions-form label{display:flex;align-items:flex-start;gap:8px;line-height:1.55}
+  .dream-precautions-form input{accent-color:var(--ink);width:20px;height:20px;flex-shrink:0;margin:3px 4px 0 0}
+  .dream-precautions-form button{border:0;font:inherit;cursor:pointer}
+  .dream .dream-precautions-form button:disabled{background:#dedbd4;color:#595753;cursor:not-allowed;transform:none}
+  .dream-device{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1fr);align-items:center;gap:clamp(28px,6vw,88px);border-top:1px solid var(--line);scroll-margin-top:85px}
+  .dream-device-visual{margin:0;text-align:center}
+  .dream-device-visual img{display:block;width:100%;height:auto;border-radius:48% 48% 0 0}
+  .dream-device-visual figcaption{margin-top:10px;font-size:14px}
+  .dream-device-details details{border-top:1px solid var(--line)}
+  .dream-device-details details:last-child{border-bottom:1px solid var(--line)}
+  .dream-device-details summary{cursor:pointer;padding:16px 0;font-size:clamp(18px,2vw,22px);font-family:var(--serif)}
+  .dream-device-details summary::marker{color:var(--gold-deep)}
+  .dream-device-details details[open] p{animation:dream-enter .35s ease-out both}
+  @media(max-width:720px){.dream-device{grid-template-columns:1fr}.dream-device-visual{max-width:380px;margin-inline:auto}}
+  @media(prefers-reduced-motion:reduce){.dream-device-details details[open] p{animation:none}}
+  .dream-universes{max-width:none;padding-inline:max(24px,calc((100% - 1150px) / 2));background:var(--ivory-2)}
+  .dream-universe-intro,.dream-choice{max-width:760px;margin:0 auto 60px;text-align:center}
+  .dream-universe-intro p,.dream-choice p{margin-inline:auto}
+  #univers-title{text-align:center;margin-bottom:32px}
+  .dream-universe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
+  .dream-universe{background:var(--ivory);border-top:1px solid var(--gold);transition:background .22s}
+  .dream-universe:hover,.dream-universe[open]{background:var(--moon)}
+  .dream-universe summary{position:relative;display:grid;gap:10px;padding:24px 48px 24px 22px;cursor:pointer;list-style:none}
+  .dream-universe summary::-webkit-details-marker{display:none}
+  .dream-universe summary:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+  .dream-universe-title{font:400 clamp(25px,2.4vw,36px)/1.08 var(--serif)}
+  .dream-universe-hook{font-size:18px;line-height:1.35;color:var(--gold-deep)}
+  .dream-universe-icon{position:absolute;top:24px;right:18px;font-size:25px;line-height:1;color:var(--gold-deep)}
+  .dream-universe-icon::before{content:"+"}
+  .dream-universe[open] .dream-universe-icon::before{content:"−"}
+  .dream-universe-content{padding:0 22px 18px;font-size:18px;line-height:1.5}
+  .dream-universe-content p{font-size:inherit}
+  .dream-universe-content li+li{margin-top:5px}
+  .dream-highlight{font-style:italic;font-weight:500;color:var(--gold-deep)}
+  .dream-hero .dream-highlight{color:var(--moon)}
+  .dream-universe-intro{position:relative;isolation:isolate;scroll-margin-top:100px;padding:clamp(20px,5vw,52px) 12px}
+  .dream-orbits{position:absolute;inset:-12% -14%;z-index:-1;pointer-events:none}
+  .dream-orbits span{position:absolute;left:50%;top:50%;width:82%;height:66%;border-radius:50%;outline:1px solid rgba(200,145,75,.36);box-shadow:0 0 16px rgba(200,145,75,.22);transform:translate(-50%,-50%) rotate(var(--orbit-angle))}
+  .dream-orbits span:nth-child(1){--orbit-angle:-13deg;--orbit-time:13s;--orbit-delay:-4s}
+  .dream-orbits span:nth-child(2){--orbit-angle:15deg;--orbit-time:17s;--orbit-delay:-11s;width:90%;height:57%}
+  .dream-orbits span:nth-child(3){--orbit-angle:4deg;--orbit-time:21s;--orbit-delay:-15s;width:68%;height:78%}
+  .dream-orbits span::before,.dream-orbits span::after{
+    content:"";position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 2px var(--moon),0 0 13px 4px var(--gold);
+    offset-path:ellipse(50% 50% at 50% 50%) border-box;offset-rotate:0deg;
+    animation:dream-orbit-travel var(--orbit-time) linear var(--orbit-delay) infinite;
+  }
+  .dream-orbits span::after{width:5px;height:5px;animation-direction:reverse;animation-delay:calc(var(--orbit-delay) - 5s)}
+  @keyframes dream-orbit-travel{from{offset-distance:0%}to{offset-distance:100%}}
+  @media(max-width:850px){.dream-orbits{inset:-6% 0}}
+  .dream-choice{margin:54px auto 0}
+  @media(max-width:980px){.dream-universe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.dream-universe-grid{grid-template-columns:1fr}}
+  .dream-booking{scroll-margin-top:82px}
+  .dream-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+  .dream-offer{padding:20px 0;border-top:1px solid var(--gold)}
+  .dream .dream-price{font:400 44px/1.1 var(--serif);margin:12px 0}
+  .dream a{color:inherit;text-underline-offset:4px}
+  .dream .dream-button{display:inline-block;padding:13px 22px;background:var(--gold);color:var(--ink);border-radius:999px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+  .dream .dream-button:hover,.dream .dream-button:focus-visible{background:var(--moon);transform:translateY(-2px)}
+  .dream .dream-safety{font-size:16px}
+  .dream-signature{text-align:center;padding:clamp(40px,7vw,75px) 24px;background:var(--ink);color:var(--ivory)}
+  .dream .dream-signature p{font:400 clamp(29px,5vw,54px)/1.16 var(--serif);max-width:24ch;margin:0 auto 24px}
+  .dream-signature em{color:var(--moon)}
+  @media(max-width:720px){
+    .dream-experience,.dream-offers{grid-template-columns:1fr}
+    .dream-hero{min-height:0;padding:0;display:block}
+    .dream-figure{position:relative;aspect-ratio:4/3;z-index:auto}
+    .dream-figure::after{background:linear-gradient(0deg,#241a14a8,transparent 40%)}
+    .dream-intro{padding:112px 24px 32px}
+    .dream-hero h1{font-size:clamp(43px,9vw,66px)}
+    .dream-figure figcaption{left:16px;right:16px;font-size:14px}
+  }
+  @media(prefers-reduced-motion:reduce){.dream-figure,.dream-intro,.dream-orbits span::before,.dream-orbits span::after{animation:none}.dream-orbits span::before,.dream-orbits span::after{content:none}.dream .dream-button,.dream-universe{transition:none}}
+</style>
+
+<style is:global>
+  #lumiere-et-perceptions {
+    display:grid;
+    grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+    gap:clamp(24px,5vw,68px);
+    align-items:center;
+    max-width:1100px;
+    margin:0 auto 48px;
+    padding:clamp(28px,6vw,72px);
+    border-radius:20px;
+    background:radial-gradient(ellipse at 24% 40%,#1b2a3f,#0e1b2c 65%);
+    color:#f3ecdf;
+    scroll-margin-top:100px;
+  }
+  #lumiere-et-perceptions h2 em {color:#e9d9b6}
+  #lumiere-et-perceptions .dream-light-sphere {
+    display:block;
+    width:min(100%,310px);
+    height:auto;
+    justify-self:center;
+  }
+  @media(max-width:720px) {
+    #lumiere-et-perceptions {grid-template-columns:1fr;margin-inline:16px}
+    #lumiere-et-perceptions .dream-light-sphere {width:min(100%,210px)}
+  }
+</style>
+
+<script>
+  const bookingForm = document.querySelector<HTMLFormElement>('.dream-precautions-form');
+  const acknowledgment = bookingForm?.querySelector<HTMLInputElement>('input[type="checkbox"]');
+  const bookingButton = bookingForm?.querySelector<HTMLButtonElement>('button');
+
+  if (acknowledgment && bookingButton) {
+    const syncBookingButton = () => {
+      bookingButton.disabled = !acknowledgment.checked;
+    };
+    acknowledgment.addEventListener('change', syncBookingButton);
+    window.addEventListener('pageshow', syncBookingButton);
+    syncBookingButton();
+  }
+
+  const sphere = document.querySelector<HTMLCanvasElement>('#lumiere-et-perceptions canvas');
+  const context = sphere?.getContext('2d');
+  if (sphere && context) {
+    const size = sphere.width;
+    const center = size / 2;
+    const radius = size * .42;
+    const points = Array.from({ length: 420 }, (_, index) => {
+      const y = 1 - 2 * (index + .5) / 420;
+      const ring = Math.sqrt(1 - y * y);
+      const angle = index * Math.PI * (3 - Math.sqrt(5));
+      return { x: ring * Math.cos(angle), y, z: ring * Math.sin(angle) };
+    });
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let visible = false;
+
+    const draw = (time: number) => {
+      context.clearRect(0, 0, size, size);
+      const angle = time * .00024;
+      const cosine = Math.cos(angle);
+      const sine = Math.sin(angle);
+      for (const point of points) {
+        const x = point.x * cosine - point.z * sine;
+        const z = point.x * sine + point.z * cosine;
+        const depth = (z + 1) / 2;
+        const light = Math.max(0, .6 - .34 * x - .26 * point.y);
+        context.fillStyle = `rgba(233,217,182,${.07 + depth * light * .85})`;
+        context.beginPath();
+        context.arc(center + x * radius, center + point.y * radius, 1 + depth * 1.65, 0, Math.PI * 2);
+        context.fill();
+      }
+    };
+    const animate = (time: number) => {
+      draw(time);
+      frame = requestAnimationFrame(animate);
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      if (visible && !reduced.matches) frame = requestAnimationFrame(animate);
+      else draw(0);
+    };
+    draw(0);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(sphere);
+    reduced.addEventListener('change', sync);
+  }
+</script>

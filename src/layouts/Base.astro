@@ -13,7 +13,7 @@ const p = Astro.url.pathname;
 const canonicalPath = (p === '/' || p === '' || p === '/index.html') ? '/' : (p.endsWith('.html') ? p : p.replace(/\/$/, '') + '.html');
 const canonical = new URL(canonicalPath, Astro.site).href;
 const ogImage = new URL('/assets/og-default.jpg', Astro.site).href;
-const shareDesc = description ?? "Eva Naudet, coach holistique pour femmes en renaissance.";
+const shareDesc = description ?? "Eva Naudet, coach holistique. J’accompagne ceux qui s’épuisent à tout gérer et finissent par s’oublier.";
 ---
 <!DOCTYPE html>
 <html lang="fr">

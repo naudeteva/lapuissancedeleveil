@@ -2107,6 +2107,23 @@
     pointer-events:none;
     z-index:0;
   }
+  .offer-compare{position:relative;max-width:1100px;margin:0 auto 56px;text-align:center;scroll-margin-top:96px;color:var(--ink)}
+  .offer-compare h3{font-family:var(--serif);font-size:clamp(28px,4vw,48px);font-weight:400;margin:0 0 24px}
+  .offer-compare-grid{max-width:780px;margin:0 auto;text-align:left;border-bottom:1px solid rgba(128,85,41,.3)}
+  .offer-compare-grid>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,4vw,48px);align-items:baseline;padding:22px 0;border-top:1px solid rgba(128,85,41,.3)}
+  .offer-compare dt{font-family:var(--serif);font-size:clamp(23px,3vw,34px);font-style:italic;line-height:1.16}
+  .offer-compare dt span{display:block;font-family:var(--sans);font-style:normal;font-size:14px;font-weight:600;margin-top:8px;color:var(--gold-deep)}
+  .offer-compare dd{margin:0;font-size:16px;line-height:1.55}
+  .offer-compare-review{max-width:640px;margin:28px auto 20px}
+  .offer-compare-review blockquote{margin:0;font:italic 20px/1.5 var(--serif)}
+  .offer-compare-review figcaption{margin-top:5px;font-size:14px}
+  .offer-compare-cta{display:inline-block;padding:13px 22px;background:var(--ink);color:var(--ivory);border-radius:999px;font-size:15px}
+  .offer-compare-dream{max-width:780px;margin:32px auto 0;padding:24px clamp(16px,4vw,36px);background:#ede2d1;border-top:1px solid #b59060;text-align:left}
+  .offer-compare-dream h4{margin:0;font:italic 400 clamp(23px,3vw,32px)/1.2 var(--serif)}
+  .offer-compare-dream p{margin:10px 0;font-size:16px;line-height:1.55}
+  .offer-compare-dream a{text-decoration:underline;text-underline-offset:4px}
+  .offer-compare-cta:hover,.offer-compare-cta:focus-visible{text-decoration:underline}
+  @media(max-width:620px){.offer-compare-grid>div{grid-template-columns:1fr;gap:12px}}
   .of-head{
     position:relative;z-index:2;
     text-align:center;

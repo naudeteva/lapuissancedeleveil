@@ -213,6 +213,7 @@
   const ITEMS = [
     { href:'chemin-vers-toi.html',  label:'Le chemin vers toi', key:'chemin' },
     { href:'portes-evolution.html', label:'Les Portes',         key:'portes' },
+    { href:'dream-machine.html',   label:'Dream Machine',     key:'dream'  },
     { href:'human-design.html',     label:'Human Design',       key:'hd'     },
     { href:'les-cles.html',         label:'Les clés',           key:'cles'   },
     { href:'qui-suis-je.html',      label:'Qui suis-je',        key:'qui'    },
