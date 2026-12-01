@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const calendlyUrl = 'https://calendly.com/naudet-eva/l-evasion-interieure-dream-machine';
+const calendlyBase = 'https://calendly.com/naudet-eva';
 const offers = [
-  { title: 'Séance individuelle', price: 60, note: 'Une première immersion à ton rythme.' },
-  { title: 'Forfait 3 séances', price: 165, note: 'Trois immersions pour explorer à ton rythme.' },
-  { title: 'Forfait 5 séances', price: 250, note: 'Cinq immersions pour varier les univers au fil des séances.' },
+  { title: 'Séance individuelle', price: 60, note: 'Une première immersion à ton rythme.', button: 'Réserver la séance', path: 'l-evasion-interieure-dream-machine' },
+  { title: 'Forfait 3 séances', price: 165, note: 'Trois immersions pour explorer à ton rythme.', button: 'Choisir le forfait 3 séances', path: 'packages/2b33ee9a-bfa2-4acc-a62e-130e7e705253' },
+  { title: 'Forfait 5 séances', price: 250, note: 'Cinq immersions pour varier les univers au fil des séances.', button: 'Choisir le forfait 5 séances', path: 'packages/a552b848-f239-43c4-aca8-da6e1a388161' },
 ];
 const universes = [
   {"title": "Lâcher-prise & apaisement mental", "hook": "Et si tu t’autorisais à ne plus tout gérer ?", "intro": "Tu anticipes tout, tu réfléchis constamment et même lorsque tu ne fais rien, ton cerveau ne s’arrête jamais.", "points": ["La surcharge mentale et les ruminations.", "Le besoin permanent de contrôle.", "La difficulté à t’accorder du temps sans culpabiliser.", "La capacité à revenir dans l’instant présent."], "intent": "Prendre du recul et retrouver un espace de calme intérieur."},
@@ -118,23 +118,23 @@ const universes = [
 
     <section class="dream-section dream-booking" id="formules" aria-labelledby="booking-title">
       <h2 id="booking-title">Choisis ta formule</h2>
-      <p>Tu peux venir pour une seule séance ou choisir un forfait. Les séances ont lieu uniquement en présentiel et durent environ une heure.</p>
+      <p>Tu peux venir pour une seule séance ou choisir un forfait. Les séances durent une heure et se déroulent exclusivement en présentiel, à partir de janvier 2027. Le paiement se fait sur Calendly via Stripe.</p>
       <aside class="dream-safety" id="precautions" aria-labelledby="precautions-title">
         <h3 id="precautions-title">Avant ton évasion intérieure</h3>
         <p>Pour vivre cette expérience dans les meilleures conditions, il est indispensable de prendre connaissance des précautions d’emploi et des contre-indications liées à la Dream Machine.</p>
         <a class="dream-precautions-link" href="https://dream-machine.tech/pages/risques-medicaux" target="_blank" rel="noopener noreferrer">Consulter les précautions d’emploi</a>
-        <form class="dream-precautions-form" action={calendlyUrl} method="get" autocomplete="off">
+        <form id="dream-booking-form" class="dream-precautions-form" method="get" autocomplete="off">
           <label><input type="checkbox" required /> <span>Je confirme avoir lu et compris les précautions d’emploi de la Dream Machine et ne présenter aucune contre-indication connue. En cas de doute, je m’engage à solliciter un avis médical avant de réserver.</span></label>
-          <button type="submit" class="dream-button" disabled>Réserver mon évasion intérieure</button>
+          <p>Coche la case pour pouvoir réserver la formule de ton choix ci-dessous.</p>
         </form>
-        <p class="dream-format">1 heure · 60&nbsp;€ · Uniquement en présentiel</p>
       </aside>
       <div class="dream-offers">
-        {offers.map(({ title, price, note }) => (
+        {offers.map(({ title, price, note, button, path }) => (
           <article class="dream-offer">
             <h3>{title}</h3>
             <p class="dream-price">{price}&nbsp;€</p>
             <p>{note}</p>
+            <button type="submit" class="dream-button" form="dream-booking-form" formaction={`${calendlyBase}/${path}`} disabled>{button}</button>
           </article>
         ))}
       </div>
@@ -193,8 +193,8 @@ const universes = [
   .dream-precautions-form{display:grid;gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
   .dream-precautions-form label{display:flex;align-items:flex-start;gap:8px;line-height:1.55}
   .dream-precautions-form input{accent-color:var(--ink);width:20px;height:20px;flex-shrink:0;margin:3px 4px 0 0}
-  .dream-precautions-form button{border:0;font:inherit;cursor:pointer}
-  .dream .dream-precautions-form button:disabled{background:#dedbd4;color:#595753;cursor:not-allowed;transform:none}
+  .dream-offer button{border:0;font:inherit;cursor:pointer}
+  .dream .dream-offer button:disabled{background:#dedbd4;color:#595753;cursor:not-allowed;transform:none}
   .dream-device{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1fr);align-items:center;gap:clamp(28px,6vw,88px);border-top:1px solid var(--line);scroll-margin-top:85px}
   .dream-device-visual{margin:0;text-align:center}
   .dream-device-visual img{display:block;width:100%;height:auto;border-radius:48% 48% 0 0}
@@ -297,15 +297,17 @@ const universes = [
 <script>
   const bookingForm = document.querySelector<HTMLFormElement>('.dream-precautions-form');
   const acknowledgment = bookingForm?.querySelector<HTMLInputElement>('input[type="checkbox"]');
-  const bookingButton = bookingForm?.querySelector<HTMLButtonElement>('button');
+  const bookingButtons = document.querySelectorAll<HTMLButtonElement>('button[form="dream-booking-form"]');
 
-  if (acknowledgment && bookingButton) {
-    const syncBookingButton = () => {
-      bookingButton.disabled = !acknowledgment.checked;
+  if (acknowledgment) {
+    const syncBookingButtons = () => {
+      bookingButtons.forEach((button) => {
+        button.disabled = !acknowledgment.checked;
+      });
     };
-    acknowledgment.addEventListener('change', syncBookingButton);
-    window.addEventListener('pageshow', syncBookingButton);
-    syncBookingButton();
+    acknowledgment.addEventListener('change', syncBookingButtons);
+    window.addEventListener('pageshow', syncBookingButtons);
+    syncBookingButtons();
   }
 
   const sphere = document.querySelector<HTMLCanvasElement>('#lumiere-et-perceptions canvas');
