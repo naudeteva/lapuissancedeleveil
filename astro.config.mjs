@@ -11,7 +11,7 @@ export default defineConfig({
   output: 'static',
 
   build: {
-    // 'file' => /qui-suis-je.html (URLs identiques au site actuel + chemins assets/ relatifs préservés)
+    // Génère les fichiers .html servis sans extension par Cloudflare Pages.
     format: 'file',
   },
 
@@ -22,16 +22,11 @@ export default defineConfig({
     sitemap({
       // Exclut la page d'embed Calendly (utilitaire, hors index — comme l'ancien sitemap)
       filter: (page) => !page.includes('/prendre-rdv'),
-      // Aligne les URLs du sitemap sur la forme canonique (.html, racine pour la home)
+      // Cloudflare Pages redirige les URL .html vers les URL publiques sans extension.
       serialize(item) {
-        const ROOT = 'https://www.lapuissancedeleveil.com';
-        if (item.url === ROOT || item.url === ROOT + '/') {
-          item.url = ROOT + '/';
-        } else {
-          let u = item.url.replace(/\/$/, '');
-          if (!u.endsWith('.html')) u += '.html';
-          item.url = u;
-        }
+        const url = new URL(item.url);
+        url.pathname = url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+        item.url = url.href;
         return item;
       },
     }),
