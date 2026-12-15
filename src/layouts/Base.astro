@@ -8,9 +8,9 @@ interface Props {
 }
 const { title, description } = Astro.props;
 
-// URL canonique : forme .html (sauf racine) pour coller au sitemap
-const p = Astro.url.pathname;
-const canonicalPath = (p === '/' || p === '' || p === '/index.html') ? '/' : (p.endsWith('.html') ? p : p.replace(/\/$/, '') + '.html');
+// Utilise l’URL publique servie par Cloudflare Pages.
+const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+const canonicalPath = path === '/index' ? '/' : path;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const ogImage = new URL('/assets/og-default.jpg', Astro.site).href;
 const shareDesc = description ?? "Eva Naudet, coach holistique. J’accompagne ceux qui s’épuisent à tout gérer et finissent par s’oublier.";
