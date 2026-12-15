@@ -6,6 +6,7 @@ const title = "Ebooks & lecture Human Design à ton rythme | Eva Naudet";
 const description = "Trois ebooks et une lecture Human Design pour avancer à ton rythme : déconstruire tes pensées, lâcher prise, te révéler. À ouvrir quand c'est l'heure.";
 ---
 <Base title={title} description={description}>
+<link slot="head" rel="stylesheet" href="/assets/editorial.css" />
 <Fragment slot="head" set:html={head} />
 <Fragment set:html={body} />
 </Base>

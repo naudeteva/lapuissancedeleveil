@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = "Comment dire non sans culpabiliser ? | Eva Naudet";
+const description = "Tu dis oui par réflexe ou par peur de décevoir ? Trois réponses concrètes à essayer pour poser tes limites, même quand l’autre insiste.";
+---
+<Base title={title} description={description}>
+  <link slot="head" rel="stylesheet" href="/assets/editorial.css" />
+  <site-header theme="light" current="cles"></site-header>
+  <main class="editorial-main">
+    <article class="editorial-story" aria-labelledby="article-title">
+      <header class="editorial-header">
+        <a class="editorial-back" href="/les-cles"><span aria-hidden="true">←</span> Les Clés</a>
+        <h1 id="article-title">Comment dire non <em>sans culpabiliser&nbsp;?</em></h1>
+        <p>Par Eva Naudet, coach holistique</p>
+      </header>
+
+      <div class="editorial-content">
+        <p>On te demande un service de plus. Tu sais déjà que t’as pas le temps. Et pourtant, tu réponds «&nbsp;T’inquiète, je gère.&nbsp;»</p>
+        <p>Dix minutes plus tard, tu regardes ta journée et tu te dis «&nbsp;Mais pourquoi j’ai encore dit oui&nbsp;?&nbsp;» Tu lui en veux de t’avoir demandé. Et tu t’en veux d’avoir accepté.</p>
+        <p><strong>Qu’est-ce qui t’a fait dire oui&nbsp;?</strong> Parfois, c’est la peur de décevoir. Parfois, tu sais que l’autre va insister et tu veux éviter cette discussion. Et parfois, tu réponds tellement vite que tu ne te demandes même pas si t’en as envie.</p>
+        <p>Voici trois façons de faire autrement, selon la situation.</p>
+
+        <h2>1. Quand on te prend de court</h2>
+        <blockquote>«&nbsp;Laisse-moi y réfléchir. Je te réponds ce soir.&nbsp;»</blockquote>
+        <p>Ça te donne le temps de regarder ce que t’as déjà prévu et de te demander si tu veux vraiment dire oui. Si tu acceptes, tu sauras au moins à quoi tu t’engages.</p>
+
+        <h2>2. Quand tu sais déjà que tu veux dire non</h2>
+        <blockquote>«&nbsp;Je ne pourrai pas m’en occuper cette fois.&nbsp;»</blockquote>
+        <p>Si tu sens que tu pars dans dix minutes d’explications, essaie de t’arrêter après cette phrase. Tu peux être chaleureux et tenir ta réponse en une seule phrase.</p>
+
+        <h2>3. Quand l’autre insiste</h2>
+        <blockquote>«&nbsp;Je comprends que ça t’arrangerait. Ma réponse reste la même.&nbsp;»</blockquote>
+        <p>C’est souvent là qu’on finit par céder. Tu peux entendre que la personne est déçue et garder la décision que tu viens de prendre.</p>
+
+        <h2>Et si tu culpabilises après&nbsp;?</h2>
+        <p>Pose-toi cette question <strong>«&nbsp;Si je dis oui maintenant, est-ce que j’en ai vraiment envie ou est-ce que je veux juste que ce malaise s’arrête&nbsp;?&nbsp;»</strong></p>
+        <p>Repense à la dernière fois où tu as accepté un service de trop. Qu’est-ce que tu as dû repousser pour t’en occuper&nbsp;? Ton repos, un truc que tu voulais faire, du temps avec quelqu’un&nbsp;? Ça compte aussi au moment de répondre.</p>
+
+        <aside class="editorial-call">
+          <h2>Appel découverte offert</h2>
+          <p>Si t’as une situation précise en tête et que tu vois bien que ça se répète, on peut en parler pendant mon appel découverte offert de 30 minutes. On partira de ce qui s’est passé et de ce que tu aurais aimé pouvoir dire.</p>
+          <a class="editorial-button" href="/rdv-decouverte">Réserver ton appel découverte <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <site-footer></site-footer>
+  <script src="/assets/site-header.js" defer is:inline></script>
+  <script src="/assets/site-footer.js" defer is:inline></script>
+</Base>
