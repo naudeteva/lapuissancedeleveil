@@ -4,8 +4,11 @@ import head from '../snippets/index.head.html?raw';
 import body from '../snippets/index.body.html?raw';
 const title = "Eva Naudet, coach holistique | La Puissance de l’Éveil";
 const description = "Eva Naudet accompagne ceux qui s’épuisent à tout gérer et finissent par s’oublier. Pose tes limites et retrouve de la place pour toi. Appel découverte offert.";
+const bodyWithFormats = body
+  .replace("Séance individuelle &mdash; 90 min</span>", "Séance individuelle &mdash; 90 min<br>En présentiel ou en visio</span>")
+  .replace("Accompagnement transformationnel &mdash; 6 mois</span>", "Accompagnement transformationnel &mdash; 6 mois<br>En présentiel ou en visio</span>");
 ---
 <Base title={title} description={description}>
 <Fragment slot="head" set:html={head} />
-<Fragment set:html={body} />
+<Fragment set:html={bodyWithFormats} />
 </Base>
