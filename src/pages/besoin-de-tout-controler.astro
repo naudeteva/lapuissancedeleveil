@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = "Pourquoi j’ai besoin de tout contrôler ? | Eva Naudet";
+const description = "Tu dis « je gère tout » et tu vérifies même quand quelqu’un prend le relais ? Comprends ce que le contrôle te permet de tenir et essaie de lâcher prise sur une chose.";
+---
+<Base title={title} description={description}>
+  <link slot="head" rel="stylesheet" href="/assets/editorial.css" />
+  <site-header theme="light" current="cles"></site-header>
+  <main class="editorial-main">
+    <article class="editorial-story" aria-labelledby="article-title">
+      <header class="editorial-header">
+        <a class="editorial-back" href="/les-cles"><span aria-hidden="true">←</span> Les Clés</a>
+        <h1 id="article-title">«&nbsp;Je suis forte, je gère tout.&nbsp;» <em>Et si c’était ta façon de ne pas flancher&nbsp;?</em></h1>
+        <p>Par Eva Naudet, coach holistique</p>
+      </header>
+
+      <div class="editorial-content">
+        <p>Quelqu’un te dit «&nbsp;Laisse, je m’en occupe.&nbsp;»</p>
+        <p>Tu dis d’accord. Puis tu demandes si c’est fait. Tu rappelles le détail que tu avais déjà donné. Et le soir, tu vérifies quand même.</p>
+        <p>La prochaine fois, tu le feras directement. Au moins, tu seras tranquille.</p>
+        <p>Sauf que le soir, quand tout est enfin réglé, tu penses déjà à ce qu’il faudra gérer demain.</p>
+
+        <h2>Qu’est-ce que tu redoutes si tu laisses quelqu’un gérer&nbsp;?</h2>
+        <p>Peut-être que tu as déjà demandé de l’aide et que tu as fini par tout rattraper derrière. Alors maintenant, tu anticipes. Tu vérifies. Tu prends les devants. <strong>Garder la main te rassure parce que tu sais que, si quelque chose dérape, tu pourras réagir tout de suite.</strong></p>
+        <p>À force, «&nbsp;je suis forte, je gère&nbsp;» devient la phrase que tu sors même quand tu rêverais que quelqu’un prenne le relais. Et quand on te propose de l’aide, tu réponds «&nbsp;t’inquiète&nbsp;». Puis tu te demandes pourquoi personne ne voit que tu n’en peux plus.</p>
+
+        <h2>Essaie avec une seule chose</h2>
+        <p>Choisis un truc où une erreur serait facile à rattraper. Par exemple, laisse quelqu’un choisir et préparer le repas, courses comprises. Quand tu as envie de lui envoyer la liste ou de vérifier ce qu’il a prévu, demande-toi <strong>«&nbsp;Qu’est-ce que j’ai peur de devoir rattraper si je le laisse faire&nbsp;?&nbsp;»</strong></p>
+        <p>Et si le repas est différent de ce que tu aurais fait, regarde ce que ça change réellement pour toi. C’est peut-être juste un dîner différent. Et pendant ce temps, tu as pu faire autre chose, ou souffler un peu.</p>
+
+        <aside class="editorial-call">
+          <h2>Appel découverte offert</h2>
+          <p>Si tu sais déjà dans quelle situation tu te dis «&nbsp;si je ne gère pas, ça va me retomber dessus&nbsp;», on peut partir de là pendant ton <strong>appel découverte offert de 30 minutes</strong>.</p>
+          <a class="editorial-button" href="/rdv-decouverte">Réserver ton appel découverte <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <site-footer></site-footer>
+  <script src="/assets/site-header.js" defer is:inline></script>
+  <script src="/assets/site-footer.js" defer is:inline></script>
+</Base>

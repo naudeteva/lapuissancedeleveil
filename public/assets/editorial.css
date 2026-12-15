@@ -22,6 +22,10 @@ body:has(.editorial-main) { margin: 0; }
   color: var(--editorial-ivory);
 }
 
+.keys-article:has(+ .keys-article) {
+  margin-bottom: 24px;
+}
+
 .keys-article-copy {
   align-self: center;
   padding: clamp(26px, 5vw, 64px);
