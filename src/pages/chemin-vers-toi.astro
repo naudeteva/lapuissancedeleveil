@@ -4,8 +4,12 @@ import head from '../snippets/chemin-vers-toi.head.html?raw';
 import body from '../snippets/chemin-vers-toi.body.html?raw';
 const title = "Accompagnement holistique : se reconstruire | Eva Naudet";
 const description = "Dix séances de coaching holistique sur six mois avec Eva Naudet pour comprendre tes schémas, poser tes limites et agir autrement dans ton quotidien.";
+const bodyWithFormats = body
+  .replace("et apprendre à faire autrement, dans ta vraie vie.\n    </p>", "et apprendre à faire autrement, dans ta vraie vie.<br>\n      Séances en présentiel ou en visio.\n    </p>")
+  .replace("Séance individuelle de 90 minutes.<br>", "Séance individuelle de 90 minutes, en présentiel ou en visio.<br>")
+  .replaceAll("10 séances sur 6 mois<br>+ suivi entre les séances", "10 séances sur 6 mois<br>En présentiel ou en visio<br>+ suivi entre les séances");
 ---
 <Base title={title} description={description}>
 <Fragment slot="head" set:html={head} />
-<Fragment set:html={body} />
+<Fragment set:html={bodyWithFormats} />
 </Base>
